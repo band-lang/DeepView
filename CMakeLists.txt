@@ -9,7 +9,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 
 # Try to find GTK3
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(GTK3 REQUIRED gtk+-3.0)
+pkg_check_modules(GTK4 REQUIRED gtk4)
 
 
 # Build all source
@@ -35,6 +35,6 @@ target_include_directories(deepview PRIVATE
 
 
 # Connect GTK
-target_include_directories(deepview PRIVATE ${GTK3_INCLUDE_DIRS})
-target_link_libraries(deepview ${GTK3_LIBRARIES})
-target_compile_options(deepview PRIVATE ${GTK3_CFLAGS_OTHER})
+target_include_directories(deepview PRIVATE ${GTK4_INCLUDE_DIRS})
+target_link_libraries(deepview ${GTK4_LIBRARIES})
+target_compile_options(deepview PRIVATE ${GTK4_CFLAGS_OTHER})
